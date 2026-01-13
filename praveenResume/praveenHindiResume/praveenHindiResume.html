@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>बायोडाटा - प्रवीण भड़ाना</title>
+
+  <!-- Hindi font (optional but recommended) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --paper:#fff;
+      --text:#111;
+      --muted:#5a5a5a;
+      --orange:#f08a00;
+      --green:#1e8a3a;
+      --rule:#e6e6e6;
+    }
+
+    *{ box-sizing:border-box; }
+    img{ max-width:100%; height:auto; display:block; }
+
+    body{
+      margin:0;
+      background:#efefef;
+      font-family:"Noto Sans Devanagari", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      color:var(--text);
+    }
+
+    /* A4 page */
+    .page{
+      width:210mm;
+      min-height:297mm;
+      margin:16px auto;
+      background:var(--paper);
+      box-shadow:0 10px 30px rgba(0,0,0,.12);
+      padding:12mm 14mm 12mm;
+    }
+
+    /* Header */
+    .header{
+      display:grid;
+      grid-template-columns: 200px 1fr;
+      gap:14px;
+      align-items:start;
+      margin:0;
+    }
+
+    .logoWrap{
+      display:flex;
+      flex-direction:column;
+      align-items:flex-start;
+      gap:4px;
+    }
+    .logoWrap img{
+      width:100px;              /* change this to make logo bigger/smaller */
+      height:auto;
+    }
+    .logoText{
+      font-weight:800;
+      letter-spacing:2px;
+      margin-left: 42px;
+    }
+
+    .headRight{
+      text-align:right;
+      line-height:1.35;
+    }
+    .headName{
+      font-weight:800;
+      font-size:22px;
+      line-height:1.05;
+      margin:0;
+    }
+    .headName .g{ color: var(--green); }
+    .headName .o{ color: var(--orange); }
+
+    .headRole{
+      font-weight:700;
+      font-size:13px;
+      margin-top:3px;
+      color:#333;
+    }
+    .headLines{
+      margin-top:6px;
+      font-size:12px;
+      color:var(--muted);
+    }
+
+    /* Top Bar */
+    .topBar{
+      display:flex;
+      height:9px;
+      margin:6px 0 10px;         /* tight gap: logo -> bar */
+    }
+    .barGreen{ background:var(--green); flex:0 0 28%; }
+    .barOrange{ background:var(--orange); flex:1; }
+
+    /* Center title + photo */
+    .heroRow{
+      display:grid;
+      grid-template-columns: 1fr 110px;
+      gap:16px;
+      align-items:start;
+      margin:0 0 10px;           /* tight gap: bar -> title */
+    }
+
+    .centerTitle{
+      text-align:center;
+      padding-top: 2px;
+    }
+    .titleMain{
+      font-weight:800;
+      color:var(--orange);
+      font-size:20px;
+      display:inline-block;
+      padding:0 10px 2px;
+    }
+    .titleSub{
+      margin-top:6px;
+      font-weight:800;
+      color:var(--green);
+      font-size:15px;
+    }
+
+    .photoBox{
+      width:100px;
+      height:120px;
+      border:2px solid #cfcfcf;
+      overflow:hidden;
+      background:#f6f6f6;
+      justify-self:end;
+      
+    }
+    .photoBox img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      
+    }
+
+    /* Key/Value layout (everything aligned) */
+    .kv{ margin-top:2px; }
+
+    .kvRow{
+      display:grid;
+      grid-template-columns: 220px 1fr;
+      gap:16px;
+      padding:7px 0;
+    }
+    .kvKey{
+      font-weight:600;
+      color:#666;
+      padding-top:2px;
+    }
+    .kvVal{
+      color:#222;
+      line-height:1.55;
+      font-size:13.6px;
+    }
+
+    /* Visual separation without "extra lines/boxes" */
+    .kvRow + .kvRow{ border-top:1px solid transparent; }
+
+    /* Year-wise compact block */
+    .yearwise{
+      margin-top:2px;
+    }
+    .yitem{
+      margin:6px 0;
+      break-inside: avoid;
+      -webkit-column-break-inside: avoid;
+    }
+    .yitem strong{
+      font-weight:800;
+      color:#111;
+    }
+
+    /* Signature */
+    .signature{
+      margin-top:14px;
+      display:flex;
+      justify-content:flex-end;
+      font-weight:800;
+      font-size:13px;
+    }
+
+   @media print{
+  @page{ size:A4; margin:0; }
+
+  html, body{
+    margin:0 !important;
+    padding:0 !important;
+    background:#fff !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Remove shadow and keep exact A4 layout */
+  .page{
+    width:210mm !important;
+    height:297mm !important;
+    min-height:297mm !important;
+    margin:0 !important;
+    padding:12mm 14mm 12mm !important;
+    box-shadow:none !important;
+  }
+
+  /* LOCK header layout so it won't reflow */
+  .header{
+    display:grid !important;
+    grid-template-columns: 200px 1fr !important;
+    gap:14px !important;
+    margin:0 !important;
+  }
+
+  /* Reduce any accidental top gap */
+  .logoWrap{ margin:0 !important; padding:0 !important; }
+  .logoWrap img{ width:100px !important; }
+
+  /* Bar should sit close to header */
+  .topBar{
+    height:9px !important;
+    margin:4px 0 8px !important;
+  }
+
+  /* LOCK hero row so photo NEVER goes to center */
+  .heroRow{
+    display:grid !important;
+    grid-template-columns: 1fr 110px !important;
+    align-items:start !important;
+    gap:16px !important;
+    margin:0 0 10px !important;
+  }
+
+  .centerTitle{
+    text-align:center !important;
+    padding-top:2px !important;
+  }
+
+  .photoBox{
+    justify-self:end !important;    /* forces right side */
+    align-self:start !important;
+    width:100px !important;
+    height:100px !important;
+    margin:0 !important;
+  }
+
+  /* Make sure images don't break layout */
+  img{
+    max-width:100% !important;
+    height:auto !important;
+  }
+
+  /* If you added a print button, hide it */
+  .btnPrint{ display:none !important; }
+}
+
+    /* Responsive (mobile) */
+    @media (max-width: 900px){
+      .page{ width:100%; min-height:auto; margin:0; padding:16px; }
+      .header{ grid-template-columns: 1fr; }
+      .heroRow{ grid-template-columns: 1fr; }
+      .photoBox{ justify-self:center; }
+      .kvRow{ grid-template-columns: 140px 1fr; }
+      .logoText{ margin-left:0; }
+    }
+
+    .btnPrint{
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 9999;
+  padding: 10px 14px;
+  border: 1px solid #ddd;
+  background: #fff;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0,0,0,.12);
+}
+
+/* Print EXACTLY what you see (no grey background, no shadow, no extra margins) */
+@media print{
+  @page{ size: A4; margin: 0; }      /* IMPORTANT */
+
+  body{ background:#fff !important; }
+  .btnPrint{ display:none !important; }
+
+  /* make the printed page match your on-screen page */
+  .page{
+    width: 210mm !important;
+    min-height: 297mm !important;
+    height: 297mm !important;
+    margin: 0 !important;
+    padding: 12mm 14mm 12mm !important; /* same as screen */
+    box-shadow: none !important;
+  }
+
+  /* prevent browser from auto-shrinking */
+  html, body{
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+
+  </style>
+</head>
+
+<body>
+    <button class="btnPrint" onclick="window.print()">Download PDF</button>
+
+  <main class="page">
+
+    <!-- HEADER -->
+    <header class="header">
+      <div class="logoWrap">
+        <!-- Replace with your logo file path -->
+        <img src="bjp-logo.png" alt="BJP Logo" />
+      </div>
+
+      <div class="headRight">
+        <div class="headName">
+          <span class="g">प्रवीण</span> <span class="o">भड़ाना</span>
+        </div>
+        <div class="headRole">(क्षेत्रीय मंत्री)</div>
+        <div class="headLines">
+          भारतीय जनता युवा मोर्चा<br>
+          पश्चिम उत्तर प्रदेश<br>
+          निवास स्थान: बी 24 शताब्दी नगर, परतापुर, मेरठ<br>
+          मो. 9759003003
+        </div>
+      </div>
+    </header>
+
+    <!-- BAR -->
+    <div class="topBar">
+      <div class="barGreen"></div>
+      <div class="barOrange"></div>
+    </div>
+
+    <!-- TITLE + PHOTO -->
+    <section class="heroRow">
+      <div class="centerTitle">
+        <div class="titleMain">बायोडाटा</div>
+        <div class="titleSub">पश्चिम उत्तर प्रदेश</div>
+      </div>
+
+      <div class="photoBox">
+        <!-- Replace with profile photo path (we can refine later) -->
+        <img src="profile.png" alt="Profile photo">
+      </div>
+    </section>
+
+    <!-- CONTENT -->
+    <section class="kv">
+
+      <!-- Basic Details (aligned) -->
+      <div class="kvRow">
+        <div class="kvKey">नाम</div>
+        <div class="kvVal"><strong>प्रवीण भड़ाना</strong></div>
+      </div>
+
+      <div class="kvRow">
+        <div class="kvKey">पद</div>
+        <div class="kvVal">क्षेत्रीय मंत्री, भाजयुमो, पश्चिम उत्तर प्रदेश</div>
+      </div>
+
+      <div class="kvRow">
+        <div class="kvKey">जन्म तिथि</div>
+        <div class="kvVal">30 जुलाई 1992</div>
+      </div>
+
+      <div class="kvRow">
+        <div class="kvKey">जन्म स्थान</div>
+        <div class="kvVal">मेरठ, उत्तर प्रदेश</div>
+      </div>
+
+      <div class="kvRow">
+        <div class="kvKey">पिता का नाम</div>
+        <div class="kvVal">श्री कुंवर पाल सिंह</div>
+      </div>
+
+      <div class="kvRow">
+        <div class="kvKey">निवास स्थान</div>
+        <div class="kvVal">बी 24 शताब्दी नगर, परतापुर, मेरठ</div>
+      </div>
+
+      <div class="kvRow">
+        <div class="kvKey">मोबाइल नंबर</div>
+        <div class="kvVal">9759003003</div>
+      </div>
+
+      <!-- Intro (compact sentence) -->
+      <div class="kvRow">
+        <div class="kvKey">राजनीतिक / संगठनात्मक परिचय</div>
+        <div class="kvVal">
+          एक सक्रिय, कर्मठ एवं जमीनी स्तर पर कार्य करने वाला संगठनात्मक कार्यकर्ता हूँ।
+          वर्ष 2010 से निरंतर संगठन एवं समाज के लिए समर्पित भाव से कार्य करते हुए युवाओं को संगठन से जोड़ना,
+          सामाजिक कार्यक्रमों का संचालन तथा जनहित के मुद्दों पर सक्रिय भूमिका निभाना मेरी कार्यशैली की प्रमुख पहचान रही है।
+          संगठनात्मक अनुशासन, निरंतर संवाद और परिणामोन्मुख कार्य के माध्यम से क्षेत्र में संगठन की पकड़ मजबूत करने का प्रयास निरंतर जारी है।
+        </div>
+      </div>
+
+      <!-- Year-wise, sentence format (no bullets, no boxes) -->
+      <div class="kvRow">
+        <div class="kvKey">संगठनात्मक दायित्व एवं कार्यकाल</div>
+        <div class="kvVal">
+          <div class="yearwise">
+            <div class="yitem"><strong>2010:</strong> छात्र संगठन एबीवीपी एवं युवा गतिविधियों से सार्वजनिक जीवन की शुरुआत की और एबीवीपी विचारधारा के प्रचार–प्रसार में सक्रिय योगदान दिया।</div>
+            <div class="yitem"><strong>2011–2012:</strong> मेरठ कॉलेज, मेरठ से छात्र संघ चुनाव लड़ा तथा एबीवीपी कॉलेज इकाई मेरठ के अध्यक्ष के रूप में संगठनात्मक नेतृत्व किया।</div>
+            <div class="yitem"><strong>2012–2013:</strong> सदस्यता अभियान के संयोजक और महानगर सहमंत्री के रूप में बैठकों एवं युवा संवाद कार्यक्रमों का प्रभावी आयोजन किया।</div>
+            <div class="yitem"><strong>2014–2015:</strong> प्रदेश कार्यसमिति सदस्य रहते हुए ‘सेवार्थ विद्यार्थी’ में प्रदेश सह-संयोजक एवं बाद में प्रदेश संयोजक की भूमिका निभाई, साथ ही सामाजिक एवं जनहित मुद्दों पर संगठनात्मक सहभागिता बढ़ाकर कार्यकर्ताओं के समन्वय को मजबूत किया।</div>
+            <div class="yitem"><strong>2016–2017:</strong> भाजपा युवा सम्मेलन (पश्चिम उत्तर प्रदेश) में कॉर्डिनेशन की जिम्मेदारी निभाई तथा युवा खेल महोत्सव, युवा खेल संगम और ‘यंग वोटर’ अभियान के संयोजक के रूप में कार्यक्रमों का सफल संचालन किया।</div>
+            <div class="yitem"><strong>2017 (विधानसभा चुनाव अनुभव):</strong> प्रचार-प्रसार, जनसभाओं के प्रबंधन, बूथ एवं पन्ना प्रमुखों के समन्वय तथा चुनावी रणनीति को जमीनी स्तर पर लागू करने का व्यावहारिक अनुभव प्राप्त किया।</div>
+            <div class="yitem"><strong>2018:</strong> भाजयुमो क्षेत्रीय मंत्री (पश्चिम उत्तर प्रदेश) के रूप में दायित्व संभाला, लोकसभा चुनाव युवा सम्मेलन के संयोजक रहे तथा कैराना लोकसभा उपचुनाव में भाजयुमो प्रभारी की भूमिका निभाई।</div>
+            <div class="yitem"><strong>2019 (लोकसभा चुनाव):</strong> युवा संवाद, संगठनात्मक बैठकें एवं प्रशिक्षण के साथ अमरोहा लोकसभा क्षेत्र में भाजयुमो प्रभारी रहते हुए बूथ मैनेजमेंट, मतदाता संपर्क तथा सोशल एवं ऑफलाइन प्रचार को प्रभावी रूप से आगे बढ़ाया।</div>
+            <div class="yitem"><strong>कोविड-19 काल:</strong> सेवा एवं सहयोग कार्यों के माध्यम से जरूरतमंदों की सहायता की, जागरूकता अभियान चलाए और वैक्सीनेशन जागरूकता सहित स्वास्थ्य एवं सामाजिक सहयोग कार्यक्रमों में सक्रिय भूमिका निभाई।</div>
+            <div class="yitem"><strong>2021–2022:</strong> पुनः भाजयुमो क्षेत्रीय मंत्री के रूप में क्षेत्रीय स्तर पर संगठनात्मक समन्वय किया तथा विधानसभा चुनाव हेतु बाइक रैली के संयोजक रहे।</div>
+            <div class="yitem"><strong>2023:</strong> युवाओं को नेतृत्व से जोड़ने हेतु विशेष अभियान चलाए और संगठनात्मक बैठकों/प्रशिक्षण कार्यक्रमों के साथ ‘नमो युवा रन’, ‘युवा संकल्प यात्रा’ तथा ‘नवमतदाता सम्मेलन’ के संयोजक के रूप में कार्य किया।</div>
+            <div class="yitem"><strong>2024–वर्तमान:</strong> पश्चिम उत्तर प्रदेश के क्षेत्रीय मंत्री के रूप में संगठन को जमीनी स्तर पर मजबूत करने, कार्यकर्ताओं को सक्रिय करने तथा आम जनता से निरंतर संवाद स्थापित करने का कार्य कर रहे हैं।</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contributions (2 sentences) -->
+      <div class="kvRow">
+        <div class="kvKey">प्रमुख योगदान</div>
+        <div class="kvVal">
+          युवाओं को संगठन से जोड़ने हेतु निरंतर अभियान चलाकर और सामाजिक एवं जनहित कार्यक्रमों का सफल संचालन करके संगठन को जमीनी स्तर पर मजबूत किया।
+          कोविड-19 काल में सेवा कार्यों के साथ स्वास्थ्य एवं वैक्सीनेशन जागरूकता अभियान चलाए तथा संगठनात्मक बैठकों, प्रशिक्षण एवं समीक्षा कार्यक्रमों के माध्यम से क्षेत्रीय स्तर पर संगठन विस्तार में सक्रिय भूमिका निभाई।
+        </div>
+      </div>
+
+      <!-- Working style (2 sentences) -->
+      <div class="kvRow">
+        <div class="kvKey">कार्यशैली की विशेषताएँ</div>
+        <div class="kvVal">
+          मेरी कार्यशैली सेवा, संगठन और समर्पण पर आधारित है, जिसमें जमीनी स्तर पर सक्रिय उपस्थिति और अनुशासन को प्राथमिकता दी जाती है।
+          युवाओं से सीधा संवाद बनाए रखते हुए संगठन-निष्ठा के साथ कार्यकर्ताओं के समन्वय और जनहित के मुद्दों पर निरंतर सक्रिय भूमिका निभाना मेरी पहचान है।
+        </div>
+      </div>
+
+      <!-- Vision (2 sentences) -->
+      <div class="kvRow">
+        <div class="kvKey">दृष्टि</div>
+        <div class="kvVal">
+          मेरा उद्देश्य एक सशक्त, संगठित और जागरूक समाज का निर्माण करना है, जहाँ संगठन की विचारधारा अंतिम व्यक्ति तक पहुँचे।
+          मैं चाहता हूँ कि युवा नेतृत्व में आगे आए, समाज सेवा की भावना मजबूत हो और संगठन के माध्यम से सकारात्मक परिवर्तन जमीनी स्तर तक दिखाई दे।
+        </div>
+      </div>
+
+      <div class="signature">प्रवीण भड़ाना</div>
+    </section>
+  </main>
+</body>
+</html>

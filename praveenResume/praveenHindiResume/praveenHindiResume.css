@@ -1,0 +1,10 @@
+/* remove row dotted lines */
+.labels .label{
+  border-bottom: none !important;
+}
+
+/* remove the vertical line between left & right */
+.details{
+  border-left: none !important;
+  padding-left: 0 !important;
+}
